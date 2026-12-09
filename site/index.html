@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio – Jan Pachulski</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef2fb,#070a16);--ink:light-dark(#0b0b16,#eef1fb);--mute:light-dark(#4a5170,#a3abc8);
+  --accent:light-dark(#1240e0,#7d96ff);--a2:#19c3e6;--a3:#ff5fa2;
+  --glass:light-dark(rgba(255,255,255,.55),rgba(22,28,52,.45));--glass2:light-dark(rgba(255,255,255,.75),rgba(30,38,70,.6));
+  --edge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.14));--shade:light-dark(rgba(30,45,110,.14),rgba(0,0,0,.5));
+  --blob:.55;--sheen:.9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--blob:.38;--sheen:.22}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--blob:.38;--sheen:.22}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.06;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:28px}
+a{color:var(--accent)}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.glass{position:relative;background:var(--glass);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),0 20px 50px -20px var(--shade);border-radius:22px;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0 0 auto 0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));opacity:var(--sheen);pointer-events:none;border-radius:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:var(--blob);animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:48vw;height:48vw;left:-10vw;top:-12vw;background:var(--accent)}
+.bg i:nth-child(2){width:40vw;height:40vw;right:-8vw;top:20vh;background:var(--a2);animation-delay:-7s}
+.bg i:nth-child(3){width:36vw;height:36vw;left:25vw;bottom:-14vw;background:var(--a3);animation-delay:-14s}
+@keyframes drift{to{transform:translate(6vw,4vw) scale(1.12)}}
+.nav{position:sticky;top:12px;z-index:10;padding:0 max(3vw,10px)}
+.nav .glass{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 10px 8px 20px;border-radius:999px}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;padding:0 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+.links a:hover,.links a.on{background:var(--glass2);box-shadow:inset 0 1px 0 var(--edge)}
+.tools{display:flex;gap:6px}
+.tbtn{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:var(--glass2);box-shadow:inset 0 1px 0 var(--edge);display:inline-flex;align-items:center;justify-content:center;gap:4px;font-weight:600}
+.tbtn svg{width:18px;height:18px}
+.lang span{opacity:.45}.lang span.cur{opacity:1;color:var(--accent)}
+@media(max-width:640px){.nav .glass{border-radius:22px;padding:8px;justify-content:center}.brand{flex-basis:100%;text-align:center;margin:4px 0 0}.links a{padding:0 10px}}
+</style>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="nav" aria-label="Main">
+  <div class="glass">
+    <a class="brand" href="#top">Jan Pachulski</a>
+    <div class="links">
+      <a href="#about" data-i="nav_about">O mnie</a>
+      <a href="#projects" data-i="nav_projects">Projekty</a>
+      <a class="cvlink" href="cv.html" target="_blank" rel="noopener" data-i="nav_cv">CV ↗</a>
+    </div>
+    <div class="tools">
+      <button class="tbtn lang" id="langBtn" aria-label="Zmień język / Change language"><span data-l="pl">PL</span>/<span data-l="en">EN</span></button>
+      <button class="tbtn" id="themeBtn" aria-label="Dark mode"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(72vh,640px)}
+.hero h1{font-size:clamp(42px,6vw,68px);background:linear-gradient(120deg,var(--ink) 30%,var(--accent) 70%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:19px;color:var(--mute);margin:18px 0 28px;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.p{color:#fff;background:linear-gradient(135deg,var(--accent),var(--a2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px -10px var(--accent)}
+.btn.p::before{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.05));border-radius:999px 999px 40% 40%}
+.btn.s{color:var(--ink);background:var(--glass2);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge);backdrop-filter:blur(12px)}
+.btn:hover{transform:translateY(-2px)}
+.fig{aspect-ratio:6/5}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.edge{stroke:var(--mute);stroke-opacity:.35;stroke-width:2}
+.path{stroke:url(#pg);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:12 10;filter:drop-shadow(0 0 6px var(--a2));animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-44}}
+.node text{font:500 13px Inter,sans-serif;fill:var(--mute)}
+.node.hot text{fill:var(--ink);font-weight:600}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Jan Pachulski</h1>
+      <p class="role" data-i="role">Student informatyki. Buduję aplikacje webowe i sprawdzam, jak je złamać – a potem jak je zabezpieczyć.</p>
+      <div class="cta">
+        <a class="btn p" href="#projects" data-i="cta_projects">Zobacz projekty</a>
+        <a class="btn s cvlink" href="cv.html" target="_blank" rel="noopener" data-i="cta_cv">Moje CV ↗</a>
+      </div>
+    </div>
+    <div class="glass fig" aria-hidden="true">
+      <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="pg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1240e0"/><stop offset=".6" stop-color="#19c3e6"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient>
+          <radialGradient id="gh" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#9fe9ff"/><stop offset="1" stop-color="#1240e0"/></radialGradient>
+          <radialGradient id="gc" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#8b93b8" stop-opacity=".55"/></radialGradient>
+        </defs>
+        <g id="edges"></g>
+        <path class="path" d="M70 400 L190 300 L330 330 L400 190 L520 110"/>
+        <g id="nodes"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.about .txt{padding:clamp(22px,3vw,40px)}
+.about p{font-size:17px;max-width:62ch;margin:0 0 16px;position:relative}
+.side{display:grid;gap:20px}
+.facts{list-style:none;margin:0;padding:8px 24px}
+.facts li{position:relative;display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--edge)}
+.facts li:last-child{border:0}
+.facts b{font-weight:600}.facts span{color:var(--mute);text-align:end}
+.sk{padding:20px 24px}.sk h3{font-size:17px;margin-bottom:12px;position:relative}
+.segs{position:relative;display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:14px;border-radius:16px;background:var(--glass);border:1px solid var(--edge)}
+.seg{flex:1 1 auto;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;font-size:14px;font-weight:500;color:var(--mute)}
+.seg[aria-selected=true]{color:#fff;background:linear-gradient(135deg,var(--accent),var(--a2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+#stack span{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="glass txt">
+      <h2 data-i="nav_about">O mnie</h2>
+      <div id="aboutText"></div>
+    </div>
+    <div class="side">
+      <ul class="glass facts" id="facts"></ul>
+      <div class="glass sk"><h3 data-i="stack">Czym pracuję</h3><div class="segs" id="segs" role="tablist"></div><div class="tags" id="stack" role="tabpanel"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 var(--edge);font-weight:500}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--accent),var(--a2));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.card{padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 var(--edge),0 28px 60px -24px var(--accent)}
+.card>*{position:relative}
+.card h3{font-size:23px}
+.card p{margin:0;color:var(--mute)}
+.status{font-size:13px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--a3));padding:4px 12px;border-radius:999px;align-self:flex-start}
+.tags{display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.card .tags{margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;padding:4px 11px;border:1px solid var(--edge);border-radius:999px;background:var(--glass2)}
+.card .more{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.card-links{display:flex;align-items:center;justify-content:space-between;gap:12px}.card .gh{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;border-radius:50%;color:var(--ink);background:var(--glass2);border:1px solid var(--edge)}.card .gh svg{width:20px;height:20px}
+.empty{color:var(--mute)}
+</style>
+<section class="band projects" id="projects">
+  <div class="wrap">
+    <h2 data-i="nav_projects">Projekty</h2>
+    <div class="filters" id="filters" role="group"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.foot .glass{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.foot h2{font-size:clamp(26px,3vw,36px);margin:0;position:relative}
+.foot ul{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot a{min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+</style>
+<footer class="band foot">
+  <div class="glass">
+    <h2 data-i="contact">Porozmawiajmy</h2>
+    <ul>
+      <li><a href="mailto:jaspachulski@gmail.com">jaspachulski@gmail.com</a></li>
+      <li><a href="https://github.com/JhonnyP0">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+const DATA = {
+  cvUrl: {pl:"cv.html", en:"cv.html"},
+  ui: {
+    pl: {nav_about:"O mnie",nav_projects:"Projekty",nav_cv:"CV ↗",nav_tools:"Narzędzia",cta_projects:"Zobacz projekty",cta_cv:"Moje CV ↗",
+      role:"Student ostatniego roku informatyki. Piszę backend w Pythonie i uczę się łamać aplikacje webowe – żeby wiedzieć, jak je zabezpieczać.",
+      stack:"Czym pracuję",
+      contact:"Porozmawiajmy",all:"Wszystkie",more:"Zobacz projekt →",none:"Brak projektów w tej kategorii.",
+      dark:"Włącz tryb ciemny",light:"Włącz tryb jasny"},
+    en: {nav_about:"About me",nav_projects:"Projects",nav_cv:"Resume ↗",nav_tools:"Tools",cta_projects:"See projects",cta_cv:"My resume ↗",
+      role:"Final-year computer science student. I write Python backends and learn to break web apps – so I know how to secure them.",
+      stack:"What I work with",
+      contact:"Let's talk",all:"All",more:"View project →",none:"No projects in this category.",
+      dark:"Switch to dark mode",light:"Switch to light mode"}
+  },
+  about: {
+    pl:["Jestem studentem ostatniego roku informatyki – w lutym 2027 bronię pracę inżynierską. Celuję w bezpieczeństwo aplikacji webowych i backend w Pythonie: na co dzień piszę API we FastAPI i Flasku, pracuję z MySQL i SQLite, a środowiska stawiam w Dockerze i na Proxmoxie.",
+        "Uważam, że dobry backend developer powinien wiedzieć, jak atakuje się jego kod. Dlatego przechodzę ścieżkę Junior Penetration Tester na TryHackMe i uczę się pracy z Burp Suite, a podatności, które poznaję, sprawdzam w praktyce na własnych projektach."],
+    en:["I'm a final-year computer science student, defending my engineering thesis in February 2027. I'm aiming at web application security and Python backend development: I build APIs with FastAPI and Flask, work with MySQL and SQLite, and set up environments with Docker and Proxmox.",
+        "I believe a good backend developer should know how their code gets attacked. That's why I'm working through the Junior Penetration Tester path on TryHackMe and learning Burp Suite, testing the vulnerabilities I learn about on my own projects."]
+  },
+  facts: [
+    {k:{pl:"Lokalizacja",en:"Location"},v:{pl:"Gniezno",en:"Gniezno, Poland"}},
+    {k:{pl:"Kierunek",en:"Focus"},v:{pl:"Web security, backend w Pythonie",en:"Web security, Python backend"}},
+    {k:{pl:"Studia",en:"Studies"},v:{pl:"Ostatni rok, obrona inż. – luty 2027",en:"Final year, BEng defence – Feb 2027"}},
+    {k:{pl:"W trakcie",en:"In progress"},v:{pl:"TryHackMe: Junior Penetration Tester",en:"TryHackMe: Junior Penetration Tester"}}
+  ],
+  stack: [
+    {g:{pl:"Backend",en:"Backend"},items:["Python","FastAPI","Flask"]},
+    {g:{pl:"Bazy danych",en:"Databases"},items:["MySQL","SQLite"]},
+    {g:{pl:"Infrastruktura",en:"Infrastructure"},items:["Docker","Bash","Proxmox"]},
+    {g:{pl:"Security",en:"Security"},items:["Burp Suite","nmap","gobuster"]},
+    {g:{pl:"Frontend",en:"Frontend"},items:["HTML","CSS"]}
+  ],
+  cats: {web:{pl:"Aplikacje webowe",en:"Web apps"},sec:{pl:"Bezpieczeństwo",en:"Security"}},
+  projects: [
+    {title:"Nokturn",cats:["web","sec"],status:{pl:"Gotowe – wersja demo",en:"Done – demo version"},
+     desc:{pl:"Sklep internetowy pracowni biżuterii. Katalog z interaktywnym podglądem 3D modeli z Blendera, koszyk i płatność online (symulator bramki gotowy pod BLIK), magazyn z historią ruchów i automatycznym zwalnianiem nieopłaconych rezerwacji, zamówienia indywidualne z wgrywaniem plików STL/JPG oraz panel administratora. Zabezpieczenia: walidacja plików po magic bytes, linki do zamówień na losowych tokenach, rezerwacja towaru odporna na równoczesne zakupy.",
+           en:"Online store for a jewellery workshop. Catalogue with interactive 3D previews of Blender models, cart and online payment (gateway simulator ready for BLIK), inventory with movement history and automatic release of unpaid reservations, custom orders with STL/JPG uploads and an admin panel. Security: magic-byte file validation, random-token order links, stock reservation safe against concurrent purchases."},
+     tags:["Python","Flask","SQLite","Docker","3D"],url:"https://nokturn.janpach.com",repo:"https://github.com/JhonnyP0/nokturn"},
+    {title:"Flowly",cats:["web","sec"],status:{pl:"Gotowe",en:"Done"},
+     desc:{pl:"Aplikacja do zarządzania zadaniami w firmie z trzema rolami: administrator konfiguruje stanowiska i konta, szef przydziela zadania konkretnej osobie albo do wspólnej kolejki, pracownik zmienia ich status i zgłasza problemy. Aplikacja liczy, ile zadanie czekało i ile trwała praca. Ochrona przed IDOR i przed wzięciem tego samego zadania przez dwie osoby naraz.",
+           en:"Task management app for companies with three roles: the administrator sets up positions and accounts, the manager assigns tasks to a person or a shared queue, and employees update the status and report problems. The app tracks how long each task waited and how long the work took. Protected against IDOR and against two people taking the same task at once."},
+     tags:["Python","Flask","SQLite","Jinja","Docker"],url:"https://flowly.janpach.com",repo:"https://github.com/JhonnyP0/flowly"},
+    {title:"Security CLI tools",cats:["sec"],status:{pl:"Rozwijane",en:"Ongoing"},
+     desc:{pl:"Zestaw prostych narzędzi wiersza poleceń: recon-pipeline (nmap + whatweb + gobuster i jeden raport), linux-audit (audyt hardeningu z wynikami OK/WARN/FAIL), pyfuzz (wielowątkowy fuzzer katalogów i parametrów) oraz headers-check (ocena nagłówków bezpieczeństwa i TLS w skali A–F).",
+           en:"A set of simple command-line tools: recon-pipeline (nmap + whatweb + gobuster in one report), linux-audit (hardening audit with OK/WARN/FAIL results), pyfuzz (multithreaded directory and parameter fuzzer) and headers-check (security headers and TLS graded A–F)."},
+     tags:["Bash","Python","nmap","requests"],url:"tools.html",repo:"https://github.com/JhonnyP0/websec-tools"}
+  ]
+};
+/* ================================================================ */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+let lang = store.get("lang") || ((navigator.language||"pl").toLowerCase().startsWith("pl") ? "pl" : "en");
+let theme = store.get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+let filter = "all";
+
+/* graf w hero */
+const N=[[70,400,"web01"],[190,300,"app"],[330,330,"db"],[400,190,"admin"],[520,110,"root"],[120,170,"dc01"],[260,120,"mail"],[480,300,"fs01"],[300,440,"vpn"],[540,420,"backup"]];
+const E=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,3],[1,6],[2,7],[7,4],[0,8],[8,2],[7,9],[8,9],[5,1]];
+const hot=new Set([0,1,2,3,4]);
+$("#edges").innerHTML=E.map(([a,b])=>`<line class="edge" x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join("");
+$("#nodes").innerHTML=N.map(([x,y,t],i)=>{const h=hot.has(i),r=h?15:11;
+  return `<g class="node${h?" hot":""}"><circle cx="${x}" cy="${y+3}" r="${r}" fill="#000" opacity=".15"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${h?"gh":"gc"})" stroke="rgba(255,255,255,.8)" stroke-width="1.5"/><ellipse cx="${x-r*.3}" cy="${y-r*.4}" rx="${r*.45}" ry="${r*.25}" fill="#fff" opacity=".8"/><text x="${x}" y="${y+r+20}" text-anchor="middle">${t}</text></g>`}).join("");
+
+const T = k => DATA.ui[lang][k];
+const L = o => o[lang];
+
+function renderProjects(){
+  $("#filters").innerHTML=[["all",T("all")],...Object.entries(DATA.cats).map(([k,v])=>[k,L(v)])]
+    .map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${esc(t)}</button>`).join("");
+  const list=DATA.projects.filter(p=>filter==="all"||p.cats.includes(filter));
+  $("#grid").innerHTML=list.length?list.map(p=>`<article class="glass card">
+      <span class="status">${esc(L(p.status))}</span>
+      <h3>${esc(p.title)}</h3><p>${esc(L(p.desc))}</p>
+      <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+      <div class="card-links">${p.url?`<a class="more" href="${esc(p.url)}">${esc(T("more"))}</a>`:""}${p.repo?`<a class="gh" href="${esc(p.repo)}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>`:""}</div>
+    </article>`).join(""):`<p class="empty">${esc(T("none"))}</p>`;
+}
+
+let tab=0;
+function renderStack(){
+  $("#segs").innerHTML=DATA.stack.map((c,i)=>`<button class="seg" role="tab" data-t="${i}" aria-selected="${i===tab}">${esc(L(c.g))}</button>`).join("");
+  $("#stack").innerHTML=DATA.stack[tab].items.map(s=>`<span>${esc(s)}</span>`).join("");
+}
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=T(el.dataset.i);if(v)el.textContent=v});
+  document.querySelectorAll("#langBtn span").forEach(s=>s.classList.toggle("cur",s.dataset.l===lang));
+  document.querySelectorAll(".cvlink").forEach(a=>a.href=L(DATA.cvUrl));
+  $("#aboutText").innerHTML=L(DATA.about).map(p=>`<p>${esc(p)}</p>`).join("");
+  $("#facts").innerHTML=DATA.facts.map(f=>`<li><b>${esc(L(f.k))}</b><span>${esc(L(f.v))}</span></li>`).join("");
+  renderStack();
+  renderProjects();applyTheme();
+}
+
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function applyTheme(){
+  document.documentElement.dataset.theme=theme;
+  $("#themeIco").innerHTML=theme==="dark"?SUN:MOON;
+  const lbl=T(theme==="dark"?"light":"dark");
+  $("#themeBtn").setAttribute("aria-label",lbl);$("#themeBtn").title=lbl;
+}
+
+$("#langBtn").addEventListener("click",()=>{lang=lang==="pl"?"en":"pl";store.set("lang",lang);render()});
+$("#themeBtn").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);applyTheme()});
+$("#segs").addEventListener("click",e=>{const b=e.target.closest(".seg");if(!b)return;tab=+b.dataset.t;renderStack()});
+$("#filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;renderProjects()});
+
+const links=[...document.querySelectorAll(".links a[href^='#']")];
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["about","projects"].forEach(id=>spy.observe(document.getElementById(id)));
+
+render();
+}
+</script>
+</body>
+</html>

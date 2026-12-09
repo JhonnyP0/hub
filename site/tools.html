@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narzędzia – Jan Pachulski</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rzeczowy, techniczny – katalog narzędzi security
+   IDEA: szklana szuflada z narzędziami; każdy skrypt to wpis z poleceniem gotowym do skopiowania
+   PICTURE: sama lista – szklane wiersze z linią terminala
+   COLOUR and TYPE: jak portfolio – kobalt, cyjan, róż w rozmytym tle; Space Grotesk + Inter + JetBrains Mono dla komend
+   LAYOUT: pływająca nawigacja, nagłówek z wyszukiwarką i filtrami, lista, stopka */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef2fb,#070a16);--ink:light-dark(#0b0b16,#eef1fb);--mute:light-dark(#4a5170,#a3abc8);
+  --accent:light-dark(#1240e0,#7d96ff);--a2:#19c3e6;--a3:#ff5fa2;
+  --glass:light-dark(rgba(255,255,255,.55),rgba(22,28,52,.45));--glass2:light-dark(rgba(255,255,255,.75),rgba(30,38,70,.6));
+  --edge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.14));--shade:light-dark(rgba(30,45,110,.14),rgba(0,0,0,.5));
+  --term:light-dark(#0f1430,#05070f);--blob:.55;--sheen:.9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--blob:.38;--sheen:.22}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--blob:.38;--sheen:.22}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.06;text-wrap:balance;margin:0}
+a{color:var(--accent)}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+.glass{position:relative;background:var(--glass);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),0 20px 50px -20px var(--shade);border-radius:22px;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0 0 auto 0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));opacity:var(--sheen);pointer-events:none;border-radius:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:var(--blob);animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:48vw;height:48vw;left:-10vw;top:-12vw;background:var(--accent)}
+.bg i:nth-child(2){width:40vw;height:40vw;right:-8vw;top:20vh;background:var(--a2);animation-delay:-7s}
+.bg i:nth-child(3){width:36vw;height:36vw;left:25vw;bottom:-14vw;background:var(--a3);animation-delay:-14s}
+@keyframes drift{to{transform:translate(6vw,4vw) scale(1.12)}}
+.nav{position:sticky;top:12px;z-index:10;padding:0 max(3vw,10px)}
+.nav .glass{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 20px;border-radius:999px}
+.back{color:var(--ink);text-decoration:none;font-weight:600;margin-inline-end:auto;min-height:44px;display:inline-flex;align-items:center;position:relative}
+.tools{display:flex;gap:6px;position:relative}
+.tbtn{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:var(--glass2);box-shadow:inset 0 1px 0 var(--edge);display:inline-flex;align-items:center;justify-content:center;gap:4px;font-weight:600}
+.tbtn svg{width:18px;height:18px}
+.lang span{opacity:.45}.lang span.cur{opacity:1;color:var(--accent)}
+</style>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="nav" aria-label="Main">
+  <div class="glass">
+    <a class="back" href="index.html" data-i="back">← Portfolio</a>
+    <div class="tools">
+      <button class="tbtn lang" id="langBtn" aria-label="Zmień język / Change language"><span data-l="pl">PL</span>/<span data-l="en">EN</span></button>
+      <button class="tbtn" id="themeBtn" aria-label="Dark mode"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+    </div>
+  </div>
+</nav>
+
+<style>
+.head h1{font-size:clamp(38px,5.5vw,60px);background:linear-gradient(120deg,var(--ink) 35%,var(--accent) 70%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mute);margin:14px 0 26px;max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 260px;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:var(--glass2);box-shadow:inset 0 1px 0 var(--edge);font-size:16px;backdrop-filter:blur(12px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 var(--edge);font-weight:500}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--accent),var(--a2));color:#fff;border-color:transparent}
+</style>
+<header class="band head">
+  <div class="wrap">
+    <h1 data-i="title">Narzędzia i skrypty</h1>
+    <p class="lead" data-i="lead">Proste narzędzia CLI w Bashu i Pythonie do rekonesansu, testów aplikacji webowych i hardeningu. Kod każdego narzędzia jest na GitHubie.</p>
+    <div class="bar">
+      <input class="search" id="q" type="search" autocomplete="off" aria-label="Szukaj">
+      <div class="chips" id="langs" role="group"></div>
+    </div>
+    <div class="chips" id="cats" role="group" style="margin-top:10px"></div>
+  </div>
+</header>
+
+<style>
+.list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.item{padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:start}
+.item>*{position:relative}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.item h2{font-size:22px}
+.lg{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;color:#fff}
+.lg.bash{background:linear-gradient(135deg,#1f8f4e,#4cc37a)}.lg.python{background:linear-gradient(135deg,#1240e0,#19c3e6)}
+.st{font-size:13px;color:var(--mute)}
+.st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:var(--c,#999);box-shadow:0 0 8px var(--c,#999)}
+.desc{grid-column:1;margin:0;color:var(--mute);max-width:68ch}
+.gh{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--accent),var(--a2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 26px -12px var(--accent);white-space:nowrap}
+.gh svg{width:18px;height:18px}
+.term{grid-column:1/-1;display:flex;align-items:center;gap:8px;background:var(--term);color:#d7e3ff;border-radius:12px;padding:6px 6px 6px 14px;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.term code{flex:1;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;white-space:nowrap;padding:6px 0}
+.term code::before{content:"$ ";color:var(--a2)}
+.copy{min-height:36px;min-width:72px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#d7e3ff;font-size:13px}
+.copy:hover{background:rgba(255,255,255,.16)}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:3px 10px;border:1px solid var(--edge);border-radius:999px;background:var(--glass2)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:28px}
+@media(max-width:640px){.item{grid-template-columns:1fr;padding:18px}.gh{grid-column:1;grid-row:auto;justify-self:start}}
+</style>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <ul class="list" id="list"></ul>
+    <p class="note" data-i="legal">Narzędzia służą do testów wyłącznie na własnej infrastrukturze lub za pisemną zgodą właściciela systemu.</p>
+  </div>
+</main>
+
+<script>
+{
+/* ====== TOOLS – tu dodajesz swoje skrypty ======
+   lang: "bash" | "python"     cat: klucz z CATS     status: "planned" | "wip" | "done"   */
+const GITHUB = "https://github.com/JhonnyP0/websec-tools/tree/main";   // każde narzędzie to folder w repo websec-tools
+const CATS = {recon:{pl:"Rekonesans",en:"Recon"},web:{pl:"Web security",en:"Web security"},blue:{pl:"Hardening",en:"Hardening"}};
+const TOOLS = [
+  {name:"recon-pipeline",lang:"bash",cat:"recon",status:"done",repo:"recon-pipeline",
+   desc:{pl:"Jedno polecenie dla celu: nmap, whatweb i enumeracja katalogów, a na końcu raport w Markdownie w folderze z datą.",
+         en:"One command per target: nmap, whatweb and directory enumeration, ending with a Markdown report in a dated folder."},
+   cmd:"./recon.sh -t 10.10.10.5 -o reports/",tags:["nmap","whatweb","gobuster"]},
+  {name:"linux-audit",lang:"bash",cat:"blue",status:"done",repo:"linux-audit",
+   desc:{pl:"Audyt hardeningu Linuxa: konfiguracja SSH, pliki SUID, uprawnienia, otwarte porty. Wynik OK/WARN/FAIL z podpowiedzią naprawy.",
+         en:"Linux hardening audit: SSH config, SUID files, permissions, open ports. OK/WARN/FAIL output with a fix hint."},
+   cmd:"sudo ./audit.sh --report audit.md",tags:["SSH","SUID","hardening"]},
+  {name:"pyfuzz",lang:"python",cat:"web",status:"done",repo:"pyfuzz",
+   desc:{pl:"Asynchroniczny fuzzer katalogów i parametrów z limitem zapytań i filtrowaniem po kodzie oraz rozmiarze odpowiedzi.",
+         en:"Async directory and parameter fuzzer with rate limiting and filtering by status code and response size."},
+   cmd:"python pyfuzz.py -u http://target/FUZZ -w wordlist.txt --rate 50",tags:["asyncio","httpx","fuzzing"]},
+  {name:"headers-check",lang:"python",cat:"web",status:"done",repo:"headers-check",
+   desc:{pl:"Sprawdza nagłówki bezpieczeństwa i TLS strony (CSP, HSTS, flagi cookies) i wystawia ocenę A–F.",
+         en:"Checks a site's security headers and TLS (CSP, HSTS, cookie flags) and gives it an A–F grade."},
+   cmd:"python headers_check.py https://example.com",tags:["requests","TLS","CSP"]}
+];
+const UI = {
+  pl:{back:"← Portfolio",title:"Narzędzia i skrypty",lead:"Proste narzędzia CLI w Bashu i Pythonie do rekonesansu, testów aplikacji webowych i hardeningu. Kod każdego narzędzia jest na GitHubie.",
+      search:"Szukaj narzędzia lub tagu…",all:"Wszystkie",
+      planned:"Planowane",wip:"W trakcie",done:"Gotowe",copy:"Kopiuj",copied:"Skopiowano",none:"Nic nie pasuje do wyszukiwania.",
+      legal:"Narzędzia służą do testów wyłącznie na własnej infrastrukturze lub za pisemną zgodą właściciela systemu.",dark:"Włącz tryb ciemny",light:"Włącz tryb jasny"},
+  en:{back:"← Portfolio",title:"Tools & scripts",lead:"Simple Bash and Python CLI tools for recon, web application testing and hardening. Every tool's code is on GitHub.",
+      search:"Search for a tool or tag…",all:"All",
+      planned:"Planned",wip:"In progress",done:"Done",copy:"Copy",copied:"Copied",none:"Nothing matches your search.",
+      legal:"These tools are meant for testing only on your own infrastructure or with the system owner's written permission.",dark:"Switch to dark mode",light:"Switch to light mode"}
+};
+/* ================================================ */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get("lang")||((navigator.language||"pl").toLowerCase().startsWith("pl")?"pl":"en");
+let theme=store.get("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+let fLang="all",fCat="all";
+const T=k=>UI[lang][k];
+const SC={planned:"#9aa3bf",wip:"#f5b400",done:"#2ecc71"};
+const GH='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>';
+
+function chips(el,opts,cur){el.innerHTML=opts.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${esc(t)}</button>`).join("")}
+
+function renderList(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=TOOLS.filter(t=>(fLang==="all"||t.lang===fLang)&&(fCat==="all"||t.cat===fCat)&&
+    (!q||[t.name,t.desc[lang],...t.tags].join(" ").toLowerCase().includes(q)));
+  $("#list").innerHTML=list.length?list.map((t,i)=>`<li class="glass item">
+    <div class="top"><h2>${esc(t.name)}</h2><span class="lg ${t.lang}">${t.lang==="bash"?"Bash":"Python"}</span>
+      <span class="st" style="--c:${SC[t.status]}">${esc(T(t.status))}</span></div>
+    <p class="desc">${esc(t.desc[lang])}</p>
+    <a class="gh" href="${esc(GITHUB+"/"+t.repo)}" target="_blank" rel="noopener">${GH}GitHub</a>
+    <div class="term"><code>${esc(t.cmd)}</code><button class="copy" data-c="${esc(t.cmd)}">${esc(T("copy"))}</button></div>
+    <div class="tags">${t.tags.map(g=>`<span>${esc(g)}</span>`).join("")}</div>
+  </li>`).join(""):`<li class="glass empty">${esc(T("none"))}</li>`;
+}
+
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=T(el.dataset.i);if(v)el.textContent=v});
+  document.querySelectorAll("#langBtn span").forEach(s=>s.classList.toggle("cur",s.dataset.l===lang));
+  $("#q").placeholder=T("search");
+  document.title=T("title")+" – Jan Pachulski";
+  chips($("#langs"),[["all",T("all")],["bash","Bash"],["python","Python"]],fLang);
+  chips($("#cats"),[["all",T("all")],...Object.entries(CATS).map(([k,v])=>[k,v[lang]])],fCat);
+  renderList();applyTheme();
+}
+
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function applyTheme(){document.documentElement.dataset.theme=theme;$("#themeIco").innerHTML=theme==="dark"?SUN:MOON;
+  const l=T(theme==="dark"?"light":"dark");$("#themeBtn").setAttribute("aria-label",l);$("#themeBtn").title=l}
+
+$("#langBtn").addEventListener("click",()=>{lang=lang==="pl"?"en":"pl";store.set("lang",lang);render()});
+$("#themeBtn").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);applyTheme()});
+$("#langs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;fLang=b.dataset.k;render()});
+$("#cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;fCat=b.dataset.k;render()});
+$("#q").addEventListener("input",renderList);
+$("#list").addEventListener("click",async e=>{const b=e.target.closest(".copy");if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.c);b.textContent=T("copied");setTimeout(()=>b.textContent=T("copy"),1500)}catch(err){
+    const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r)}});
+
+render();
+}
+</script>
+</body>
+</html>
