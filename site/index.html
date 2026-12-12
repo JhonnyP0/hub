@@ -57,7 +57,7 @@ a{color:var(--accent)}button{font:inherit;cursor:pointer;color:inherit}
     <div class="links">
       <a href="#about" data-i="nav_about">O mnie</a>
       <a href="#projects" data-i="nav_projects">Projekty</a>
-      <a class="cvlink" href="cv.html" target="_blank" rel="noopener" data-i="nav_cv">CV ↗</a>
+      <a href="tools.html" data-i="nav_tools">Narzędzia</a>
     </div>
     <div class="tools">
       <button class="tbtn lang" id="langBtn" aria-label="Zmień język / Change language"><span data-l="pl">PL</span>/<span data-l="en">EN</span></button>
@@ -89,10 +89,9 @@ a{color:var(--accent)}button{font:inherit;cursor:pointer;color:inherit}
   <div class="wrap">
     <div>
       <h1>Jan Pachulski</h1>
-      <p class="role" data-i="role">Student informatyki. Buduję aplikacje webowe i sprawdzam, jak je złamać – a potem jak je zabezpieczyć.</p>
+      <p class="role" data-i="role">Student ostatniego roku informatyki. Utrzymuję własną infrastrukturę, piszę w Pythonie i uczę się bezpieczeństwa IT.</p>
       <div class="cta">
         <a class="btn p" href="#projects" data-i="cta_projects">Zobacz projekty</a>
-        <a class="btn s cvlink" href="cv.html" target="_blank" rel="noopener" data-i="cta_cv">Moje CV ↗</a>
       </div>
     </div>
     <div class="glass fig" aria-hidden="true">
@@ -119,11 +118,13 @@ a{color:var(--accent)}button{font:inherit;cursor:pointer;color:inherit}
 .facts li{position:relative;display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--edge)}
 .facts li:last-child{border:0}
 .facts b{font-weight:600}.facts span{color:var(--mute);text-align:end}
-.sk{padding:20px 24px}.sk h3{font-size:17px;margin-bottom:12px;position:relative}
-.segs{position:relative;display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:14px;border-radius:16px;background:var(--glass);border:1px solid var(--edge)}
-.seg{flex:1 1 auto;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;font-size:14px;font-weight:500;color:var(--mute)}
-.seg[aria-selected=true]{color:#fff;background:linear-gradient(135deg,var(--accent),var(--a2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-#stack span{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+.skills{grid-column:1/-1;padding:22px 24px}.skills h3{font-size:17px;margin-bottom:14px;position:relative}
+.skills-grid{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.skills-col{border-right:1px solid var(--edge)}.skills-col:last-child{border-right:0}
+.skills-col h4{margin:0;padding:10px 14px;font-size:14px;font-weight:600;background:var(--glass2);border-bottom:1px solid var(--edge)}
+.skills-col ul{list-style:none;margin:0;padding:10px 14px;display:grid;gap:6px;font-size:15px}
+@media(max-width:900px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-col{border-bottom:1px solid var(--edge)}}
+@media(max-width:520px){.skills-grid{grid-template-columns:1fr}.skills-col{border-right:0}}
 @media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band about" id="about">
@@ -134,7 +135,10 @@ a{color:var(--accent)}button{font:inherit;cursor:pointer;color:inherit}
     </div>
     <div class="side">
       <ul class="glass facts" id="facts"></ul>
-      <div class="glass sk"><h3 data-i="stack">Czym pracuję</h3><div class="segs" id="segs" role="tablist"></div><div class="tags" id="stack" role="tabpanel"></div></div>
+    </div>
+    <div class="glass skills">
+      <h3 data-i="stack">Czym pracuję</h3>
+      <div class="skills-grid" id="skills"></div>
     </div>
   </div>
 </section>
@@ -184,37 +188,39 @@ a{color:var(--accent)}button{font:inherit;cursor:pointer;color:inherit}
 <script>
 {
 const DATA = {
-  cvUrl: {pl:"cv.html", en:"cv.html"},
   ui: {
-    pl: {nav_about:"O mnie",nav_projects:"Projekty",nav_cv:"CV ↗",nav_tools:"Narzędzia",cta_projects:"Zobacz projekty",cta_cv:"Moje CV ↗",
-      role:"Student ostatniego roku informatyki. Piszę backend w Pythonie i uczę się łamać aplikacje webowe – żeby wiedzieć, jak je zabezpieczać.",
+    pl: {nav_about:"O mnie",nav_projects:"Projekty",nav_tools:"Narzędzia",cta_projects:"Zobacz projekty",
+      role:"Student ostatniego roku informatyki. Utrzymuję własną infrastrukturę, piszę w Pythonie i uczę się bezpieczeństwa IT.",
       stack:"Czym pracuję",
       contact:"Porozmawiajmy",all:"Wszystkie",more:"Zobacz projekt →",none:"Brak projektów w tej kategorii.",
       dark:"Włącz tryb ciemny",light:"Włącz tryb jasny"},
-    en: {nav_about:"About me",nav_projects:"Projects",nav_cv:"Resume ↗",nav_tools:"Tools",cta_projects:"See projects",cta_cv:"My resume ↗",
-      role:"Final-year computer science student. I write Python backends and learn to break web apps – so I know how to secure them.",
+    en: {nav_about:"About me",nav_projects:"Projects",nav_tools:"Tools",cta_projects:"See projects",
+      role:"Final-year computer science student. I run my own infrastructure, write Python and learn IT security.",
       stack:"What I work with",
       contact:"Let's talk",all:"All",more:"View project →",none:"No projects in this category.",
       dark:"Switch to dark mode",light:"Switch to light mode"}
   },
   about: {
-    pl:["Jestem studentem ostatniego roku informatyki – w lutym 2027 bronię pracę inżynierską. Celuję w bezpieczeństwo aplikacji webowych i backend w Pythonie: na co dzień piszę API we FastAPI i Flasku, pracuję z MySQL i SQLite, a środowiska stawiam w Dockerze i na Proxmoxie.",
-        "Uważam, że dobry backend developer powinien wiedzieć, jak atakuje się jego kod. Dlatego przechodzę ścieżkę Junior Penetration Tester na TryHackMe i uczę się pracy z Burp Suite, a podatności, które poznaję, sprawdzam w praktyce na własnych projektach."],
-    en:["I'm a final-year computer science student, defending my engineering thesis in February 2027. I'm aiming at web application security and Python backend development: I build APIs with FastAPI and Flask, work with MySQL and SQLite, and set up environments with Docker and Proxmox.",
-        "I believe a good backend developer should know how their code gets attacked. That's why I'm working through the Junior Penetration Tester path on TryHackMe and learning Burp Suite, testing the vulnerabilities I learn about on my own projects."]
+    pl:["Jestem studentem ostatniego roku informatyki – w lutym 2027 bronię pracę inżynierską. Najlepiej uczę się w praktyce: w domu utrzymuję serwer z Proxmoxem, na którym w osobnych kontenerach działają moje aplikacje, dostępne w internecie pod własną domeną.",
+        "Piszę w Pythonie (Flask, FastAPI) i Bashu, pracuję z Linuksem, Dockerem i bazami SQL. Interesuje mnie bezpieczeństwo – przechodzę ścieżkę Junior Penetration Tester na TryHackMe, a to, czego się uczę, stosuję we własnych projektach i narzędziach.",
+        "Wcześniej przez dwa lata pracowałem w obsłudze klienta i wsparciu użytkowników w środowisku zdalnym, więc wiem, jak ważny jest dobry kontakt z drugą stroną."],
+    en:["I'm a final-year computer science student, defending my engineering thesis in February 2027. I learn best by doing: at home I run a Proxmox server where my applications live in separate containers, available online under my own domain.",
+        "I write Python (Flask, FastAPI) and Bash, and work with Linux, Docker and SQL databases. I'm interested in security – I'm working through the Junior Penetration Tester path on TryHackMe and apply what I learn in my own projects and tools.",
+        "Before that I spent two years in customer service and remote user support, so I know how much good communication matters."]
   },
   facts: [
     {k:{pl:"Lokalizacja",en:"Location"},v:{pl:"Gniezno",en:"Gniezno, Poland"}},
-    {k:{pl:"Kierunek",en:"Focus"},v:{pl:"Web security, backend w Pythonie",en:"Web security, Python backend"}},
+    {k:{pl:"Obszary",en:"Areas"},v:{pl:"Infrastruktura, Python, bezpieczeństwo",en:"Infrastructure, Python, security"}},
     {k:{pl:"Studia",en:"Studies"},v:{pl:"Ostatni rok, obrona inż. – luty 2027",en:"Final year, BEng defence – Feb 2027"}},
+    {k:{pl:"Doświadczenie",en:"Experience"},v:{pl:"2 lata wsparcia użytkowników",en:"2 years of user support"}},
     {k:{pl:"W trakcie",en:"In progress"},v:{pl:"TryHackMe: Junior Penetration Tester",en:"TryHackMe: Junior Penetration Tester"}}
   ],
-  stack: [
-    {g:{pl:"Backend",en:"Backend"},items:["Python","FastAPI","Flask"]},
+  skills: [
+    {g:{pl:"Aplikacje webowe",en:"Web apps"},items:["Python","Flask","FastAPI","HTML","CSS"]},
     {g:{pl:"Bazy danych",en:"Databases"},items:["MySQL","SQLite"]},
-    {g:{pl:"Infrastruktura",en:"Infrastructure"},items:["Docker","Bash","Proxmox"]},
-    {g:{pl:"Security",en:"Security"},items:["Burp Suite","nmap","gobuster"]},
-    {g:{pl:"Frontend",en:"Frontend"},items:["HTML","CSS"]}
+    {g:{pl:"Infrastruktura",en:"Infrastructure"},items:["Linux","Proxmox","Docker","Bash","Git"]},
+    {g:{pl:"Sieci",en:"Networking"},items:["TCP/IP","DNS","DHCP","SSH","Cloudflare Tunnel"]},
+    {g:{pl:"Bezpieczeństwo",en:"Security"},items:["OWASP Top 10","Burp Suite","nmap","gobuster"]}
   ],
   cats: {web:{pl:"Aplikacje webowe",en:"Web apps"},sec:{pl:"Bezpieczeństwo",en:"Security"}},
   projects: [
@@ -265,19 +271,16 @@ function renderProjects(){
     </article>`).join(""):`<p class="empty">${esc(T("none"))}</p>`;
 }
 
-let tab=0;
-function renderStack(){
-  $("#segs").innerHTML=DATA.stack.map((c,i)=>`<button class="seg" role="tab" data-t="${i}" aria-selected="${i===tab}">${esc(L(c.g))}</button>`).join("");
-  $("#stack").innerHTML=DATA.stack[tab].items.map(s=>`<span>${esc(s)}</span>`).join("");
+function renderSkills(){
+  $("#skills").innerHTML=DATA.skills.map(c=>`<div class="skills-col"><h4>${esc(L(c.g))}</h4><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
 }
 function render(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i]").forEach(el=>{const v=T(el.dataset.i);if(v)el.textContent=v});
   document.querySelectorAll("#langBtn span").forEach(s=>s.classList.toggle("cur",s.dataset.l===lang));
-  document.querySelectorAll(".cvlink").forEach(a=>a.href=L(DATA.cvUrl));
   $("#aboutText").innerHTML=L(DATA.about).map(p=>`<p>${esc(p)}</p>`).join("");
   $("#facts").innerHTML=DATA.facts.map(f=>`<li><b>${esc(L(f.k))}</b><span>${esc(L(f.v))}</span></li>`).join("");
-  renderStack();
+  renderSkills();
   renderProjects();applyTheme();
 }
 
@@ -292,7 +295,6 @@ function applyTheme(){
 
 $("#langBtn").addEventListener("click",()=>{lang=lang==="pl"?"en":"pl";store.set("lang",lang);render()});
 $("#themeBtn").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);applyTheme()});
-$("#segs").addEventListener("click",e=>{const b=e.target.closest(".seg");if(!b)return;tab=+b.dataset.t;renderStack()});
 $("#filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;renderProjects()});
 
 const links=[...document.querySelectorAll(".links a[href^='#']")];
